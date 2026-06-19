@@ -506,11 +506,11 @@ void SwapRegisteredBike(void)
 {
     switch (gSaveBlock1Ptr->registeredItem)
     {
-    case ITEM_MACH_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_ACRO_BIKE;
+    case ITEM_MEOW_MODE:
+        gSaveBlock1Ptr->registeredItem = ITEM_SUS_MODE;
         break;
-    case ITEM_ACRO_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE;
+    case ITEM_SUS_MODE:
+        gSaveBlock1Ptr->registeredItem = ITEM_MEOW_MODE;
         break;
     }
 }

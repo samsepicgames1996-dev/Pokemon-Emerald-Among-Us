@@ -13831,9 +13831,9 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Bicycle,
     },
 
-    [ITEM_MACH_BIKE] =
+    [ITEM_MEOW_MODE] =
     {
-        .name = ITEM_NAME("Mach Bike"),
+        .name = ITEM_NAME("Meow mode"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A folding bicycle\n"
@@ -13843,14 +13843,14 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Bike,
-        .secondaryId = MACH_BIKE,
-        .iconPic = gItemIcon_MachBike,
-        .iconPalette = gItemIconPalette_MachBike,
+        .secondaryId = MEOW_MODE,
+        .iconPic = gItemIcon_Meowmode,
+        .iconPalette = gItemIconPalette_Meowmode,
     },
 
-    [ITEM_ACRO_BIKE] =
+    [ITEM_SUS_MODE] =
     {
-        .name = ITEM_NAME("Acro Bike"),
+        .name = ITEM_NAME("Sus mode"),
         .price = 0,
         .description = COMPOUND_STRING(
             "A folding bicycle\n"
@@ -13860,9 +13860,9 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Bike,
-        .secondaryId = ACRO_BIKE,
-        .iconPic = gItemIcon_AcroBike,
-        .iconPalette = gItemIconPalette_AcroBike,
+        .secondaryId = SUS_MODE,
+        .iconPic = gItemIcon_Susmode,
+        .iconPalette = gItemIconPalette_Susmode,
     },
 
     [ITEM_OLD_ROD] =

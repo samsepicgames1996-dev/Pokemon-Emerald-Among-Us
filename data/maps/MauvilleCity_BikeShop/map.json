@@ -65,7 +65,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "MauvilleCity_BikeShop_EventScript_MachBikeHandbook"
+      "script": "MauvilleCity_BikeShop_EventScript_MeowmodeHandbook"
     },
     {
       "type": "sign",
@@ -73,7 +73,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "MauvilleCity_BikeShop_EventScript_AcroBikeHandbook"
+      "script": "MauvilleCity_BikeShop_EventScript_SusmodeHandbook"
     }
   ]
 }

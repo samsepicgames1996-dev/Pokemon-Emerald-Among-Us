@@ -37,7 +37,7 @@
 #include "constants/trainer_types.h"
 
 #define NUM_FORCED_MOVEMENTS 22
-#define NUM_ACRO_BIKE_COLLISIONS 5
+#define NUM_SUS_MODE_COLLISIONS 5
 
 enum SpinDirection
 {
@@ -106,13 +106,13 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *, s
 static bool8 CanStopSurfing(s16, s16, enum Direction);
 static bool8 ShouldJumpLedge(s16, s16, enum Direction);
 static bool8 TryPushBoulder(s16, s16, enum Direction);
-static void CheckAcroBikeCollision(s16, s16, u8, enum Collision *);
+static void CheckSusmodeCollision(s16, s16, u8, enum Collision *);
 
 static void DoPlayerAvatarTransition(void);
 static void PlayerAvatarTransition_Dummy(struct ObjectEvent *);
 static void PlayerAvatarTransition_Normal(struct ObjectEvent *);
-static void PlayerAvatarTransition_MachBike(struct ObjectEvent *);
-static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *);
+static void PlayerAvatarTransition_Meowmode(struct ObjectEvent *);
+static void PlayerAvatarTransition_Susmode(struct ObjectEvent *);
 static void PlayerAvatarTransition_Surfing(struct ObjectEvent *);
 static void PlayerAvatarTransition_Underwater(struct ObjectEvent *);
 static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *);
@@ -219,7 +219,7 @@ static void (*const sPlayerNotOnBikeFuncs[])(enum Direction, u16) =
     [MOVING]         = PlayerNotOnBikeMoving,
 };
 
-static bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
+static bool8 (*const sSusmodeTrickMetatiles[NUM_SUS_MODE_COLLISIONS])(u8) =
 {
     MetatileBehavior_IsBumpySlope,
     MetatileBehavior_IsIsolatedVerticalRail,
@@ -228,7 +228,7 @@ static bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
     MetatileBehavior_IsHorizontalRail,
 };
 
-static const enum Collision sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISIONS] = {
+static const enum Collision sSusmodeTrickCollisionTypes[NUM_SUS_MODE_COLLISIONS] = {
     COLLISION_WHEELIE_HOP,
     COLLISION_ISOLATED_VERTICAL_RAIL,
     COLLISION_ISOLATED_HORIZONTAL_RAIL,
@@ -239,8 +239,8 @@ static const enum Collision sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISION
 static void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = PlayerAvatarTransition_Normal,
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = PlayerAvatarTransition_MachBike,
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = PlayerAvatarTransition_AcroBike,
+    [PLAYER_AVATAR_STATE_MEOW_MODE]  = PlayerAvatarTransition_Meowmode,
+    [PLAYER_AVATAR_STATE_SUS_MODE]  = PlayerAvatarTransition_Susmode,
     [PLAYER_AVATAR_STATE_SURFING]    = PlayerAvatarTransition_Surfing,
     [PLAYER_AVATAR_STATE_UNDERWATER] = PlayerAvatarTransition_Underwater,
     [PLAYER_AVATAR_STATE_FIELD_MOVE] = PlayerAvatarTransition_ReturnToField,
@@ -259,8 +259,8 @@ static bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
 static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL},
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE},
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE},
+    [PLAYER_AVATAR_STATE_MEOW_MODE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_MEOW_MODE,  OBJ_EVENT_GFX_RIVAL_MAY_MEOW_MODE},
+    [PLAYER_AVATAR_STATE_SUS_MODE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_SUS_MODE,  OBJ_EVENT_GFX_RIVAL_MAY_SUS_MODE},
     [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING,    OBJ_EVENT_GFX_RIVAL_MAY_SURFING},
     [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER,       OBJ_EVENT_GFX_MAY_UNDERWATER},
     [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE},
@@ -272,8 +272,8 @@ static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
 static const u16 sPlayerAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {PLAYER_AVATAR_GFX_MALE_NORMAL,     PLAYER_AVATAR_GFX_FEMALE_NORMAL},
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {PLAYER_AVATAR_GFX_MALE_MACH_BIKE,  PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE},
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {PLAYER_AVATAR_GFX_MALE_ACRO_BIKE,  PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE},
+    [PLAYER_AVATAR_STATE_MEOW_MODE]  = {PLAYER_AVATAR_GFX_MALE_MEOW_MODE,  PLAYER_AVATAR_GFX_FEMALE_MEOW_MODE},
+    [PLAYER_AVATAR_STATE_SUS_MODE]  = {PLAYER_AVATAR_GFX_MALE_SUS_MODE,  PLAYER_AVATAR_GFX_FEMALE_SUS_MODE},
     [PLAYER_AVATAR_STATE_SURFING]    = {PLAYER_AVATAR_GFX_MALE_SURFING,    PLAYER_AVATAR_GFX_FEMALE_SURFING},
     [PLAYER_AVATAR_STATE_UNDERWATER] = {PLAYER_AVATAR_GFX_MALE_UNDERWATER, PLAYER_AVATAR_GFX_FEMALE_UNDERWATER},
     [PLAYER_AVATAR_STATE_FIELD_MOVE] = {PLAYER_AVATAR_GFX_MALE_FIELD_MOVE, PLAYER_AVATAR_GFX_FEMALE_FIELD_MOVE},
@@ -303,16 +303,16 @@ static const struct PACKED
     [MALE] =
     {
         {PLAYER_AVATAR_GFX_MALE_NORMAL,     PLAYER_AVATAR_FLAG_ON_FOOT},
-        {PLAYER_AVATAR_GFX_MALE_MACH_BIKE,  PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {PLAYER_AVATAR_GFX_MALE_ACRO_BIKE,  PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {PLAYER_AVATAR_GFX_MALE_MEOW_MODE,  PLAYER_AVATAR_FLAG_MEOW_MODE},
+        {PLAYER_AVATAR_GFX_MALE_SUS_MODE,  PLAYER_AVATAR_FLAG_SUS_MODE},
         {PLAYER_AVATAR_GFX_MALE_SURFING,    PLAYER_AVATAR_FLAG_SURFING},
         {PLAYER_AVATAR_GFX_MALE_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
     },
     [FEMALE] =
     {
         {PLAYER_AVATAR_GFX_FEMALE_NORMAL,         PLAYER_AVATAR_FLAG_ON_FOOT},
-        {PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE,      PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {PLAYER_AVATAR_GFX_FEMALE_MEOW_MODE,      PLAYER_AVATAR_FLAG_MEOW_MODE},
+        {PLAYER_AVATAR_GFX_FEMALE_SUS_MODE,      PLAYER_AVATAR_FLAG_SUS_MODE},
         {PLAYER_AVATAR_GFX_FEMALE_SURFING,        PLAYER_AVATAR_FLAG_SURFING},
         {PLAYER_AVATAR_GFX_FEMALE_UNDERWATER,     PLAYER_AVATAR_FLAG_UNDERWATER},
     }
@@ -363,7 +363,7 @@ void PlayerStep(enum Direction direction, u16 newKeys, u16 heldKeys)
     HideShowWarpArrow(playerObjEvent);
     if (gPlayerAvatar.preventStep == FALSE && !TryUpdatePlayerSpinDirection())
     {
-        Bike_TryAcroBikeHistoryUpdate(newKeys, heldKeys);
+        Bike_TrySusmodeHistoryUpdate(newKeys, heldKeys);
         if (TryInterruptObjectEventSpecialAnim(playerObjEvent, direction) == 0)
         {
             npc_clear_strange_bits(playerObjEvent);
@@ -442,7 +442,7 @@ static void npc_clear_strange_bits(struct ObjectEvent *objEvent)
 
 static void MovePlayerAvatarUsingKeypadInput(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
-    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MEOW_MODE | PLAYER_AVATAR_FLAG_SUS_MODE))
         MovePlayerOnBike(direction, newKeys, heldKeys);
     else
         MovePlayerNotOnBike(direction, heldKeys);
@@ -991,7 +991,7 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
     {
         if (CheckForRotatingGatePuzzleCollision(direction, x, y))
             return COLLISION_ROTATING_GATE;
-        CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
+        CheckSusmodeCollision(x, y, metatileBehavior, &collision);
     }
 
     return collision;
@@ -1005,7 +1005,7 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *obj
     {
         if (CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y))
             return COLLISION_ROTATING_GATE;
-        CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
+        CheckSusmodeCollision(x, y, metatileBehavior, &collision);
     }
     return collision;
 }
@@ -1057,15 +1057,15 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
     return FALSE;
 }
 
-static void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, enum Collision *collision)
+static void CheckSusmodeCollision(s16 x, s16 y, u8 metatileBehavior, enum Collision *collision)
 {
     u8 i;
 
-    for (i = 0; i < NUM_ACRO_BIKE_COLLISIONS; i++)
+    for (i = 0; i < NUM_SUS_MODE_COLLISIONS; i++)
     {
-        if (sAcroBikeTrickMetatiles[i](metatileBehavior))
+        if (sSusmodeTrickMetatiles[i](metatileBehavior))
         {
-            *collision = sAcroBikeTrickCollisionTypes[i];
+            *collision = sSusmodeTrickCollisionTypes[i];
             return;
         }
     }
@@ -1139,25 +1139,25 @@ static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent)
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
 }
 
-static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Meowmode(struct ObjectEvent *objEvent)
 {
-    ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE));
+    ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_MEOW_MODE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
-        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_MACH_BIKE);
+        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_MEOW_MODE);
     BikeClearState(0, 0);
 }
 
-static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent)
+static void PlayerAvatarTransition_Susmode(struct ObjectEvent *objEvent)
 {
-    ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+    ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SUS_MODE));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     if (IS_FRLG)
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_BIKE);
     else
-        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ACRO_BIKE);
+        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SUS_MODE);
     BikeClearState(0, 0);
     Bike_HandleBumpySlopeJump();
 }
@@ -1366,7 +1366,7 @@ void PlayerFreeze(void)
 {
     if (gPlayerAvatar.tileTransitionState == T_TILE_CENTER || gPlayerAvatar.tileTransitionState == T_NOT_MOVING)
     {
-        if (IsPlayerNotUsingAcroBikeOnBumpySlope())
+        if (IsPlayerNotUsingSusmodeOnBumpySlope())
             PlayerForceSetHeldMovement(GetFaceDirectionMovementAction(gObjectEvents[gPlayerAvatar.objectEventId].facingDirection));
     }
 }
@@ -1570,7 +1570,7 @@ void StopPlayerAvatar(void)
 
     npc_clear_strange_bits(playerObjEvent);
     SetObjectEventDirection(playerObjEvent, playerObjEvent->facingDirection);
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MEOW_MODE | PLAYER_AVATAR_FLAG_SUS_MODE))
     {
         Bike_HandleBumpySlopeJump();
         Bike_UpdateBikeCounterSpeed(0);
@@ -1610,8 +1610,8 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     switch (gfxId)
     {
     case OBJ_EVENT_GFX_MAY_NORMAL:
-    case OBJ_EVENT_GFX_MAY_MACH_BIKE:
-    case OBJ_EVENT_GFX_MAY_ACRO_BIKE:
+    case OBJ_EVENT_GFX_MAY_MEOW_MODE:
+    case OBJ_EVENT_GFX_MAY_SUS_MODE:
     case OBJ_EVENT_GFX_MAY_SURFING:
     case OBJ_EVENT_GFX_MAY_FIELD_MOVE:
     case OBJ_EVENT_GFX_MAY_UNDERWATER:
@@ -1768,9 +1768,9 @@ void SetPlayerAvatarFishing(enum Direction direction)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingDirectionAnimNum(direction));
 }
 
-void PlayerUseAcroBikeOnBumpySlope(enum Direction direction)
+void PlayerUseSusmodeOnBumpySlope(enum Direction direction)
 {
-    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SUS_MODE));
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetAcroWheelieDirectionAnimNum(direction));
     SeekSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 1);
 }

@@ -23,8 +23,8 @@ MauvilleCity_BikeShop_EventScript_ChooseBike::
 	waitmessage
 	multichoice 21, 8, MULTI_BIKE, TRUE
 	switch VAR_RESULT
-	case 0, MauvilleCity_BikeShop_EventScript_GetMachBike
-	case 1, MauvilleCity_BikeShop_EventScript_GetAcroBike
+	case 0, MauvilleCity_BikeShop_EventScript_GetMeowmode
+	case 1, MauvilleCity_BikeShop_EventScript_GetSusmode
 	end
 
 MauvilleCity_BikeShop_EventScript_NotFar::
@@ -38,16 +38,16 @@ MauvilleCity_BikeShop_EventScript_YesFar::
 	goto MauvilleCity_BikeShop_EventScript_ChooseBike
 	end
 
-MauvilleCity_BikeShop_EventScript_GetMachBike::
-	msgbox MauvilleCity_BikeShop_Text_ChoseMachBike, MSGBOX_DEFAULT
-	giveitem ITEM_MACH_BIKE
+MauvilleCity_BikeShop_EventScript_GetMeowmode::
+	msgbox MauvilleCity_BikeShop_Text_ChoseMeowmode, MSGBOX_DEFAULT
+	giveitem ITEM_MEOW_MODE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	end
 
-MauvilleCity_BikeShop_EventScript_GetAcroBike::
-	msgbox MauvilleCity_BikeShop_Text_ChoseAcroBike, MSGBOX_DEFAULT
-	giveitem ITEM_ACRO_BIKE
+MauvilleCity_BikeShop_EventScript_GetSusmode::
+	msgbox MauvilleCity_BikeShop_Text_ChoseSusmode, MSGBOX_DEFAULT
+	giveitem ITEM_SUS_MODE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	end
@@ -67,9 +67,9 @@ MauvilleCity_BikeShop_EventScript_AskSwitchBikes::
 @ If the player does not have a bike on them Rydel assumes its stored in the PC
 MauvilleCity_BikeShop_EventScript_SwitchBikes::
 	msgbox MauvilleCity_BikeShop_Text_IllSwitchBikes, MSGBOX_DEFAULT
-	checkitem ITEM_ACRO_BIKE
+	checkitem ITEM_SUS_MODE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_SwitchAcroForMach
-	checkitem ITEM_MACH_BIKE
+	checkitem ITEM_MEOW_MODE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_SwitchMachForAcro
 	msgbox MauvilleCity_BikeShop_Text_OhYourBikeIsInPC, MSGBOX_DEFAULT
 	release
@@ -83,16 +83,16 @@ MauvilleCity_BikeShop_EventScript_KeepBike::
 MauvilleCity_BikeShop_EventScript_SwitchAcroForMach::
 	incrementgamestat GAME_STAT_TRADED_BIKES
 	msgbox MauvilleCity_BikeShop_Text_ExchangedAcroForMach, MSGBOX_DEFAULT
-	removeitem ITEM_ACRO_BIKE
-	giveitem ITEM_MACH_BIKE
+	removeitem ITEM_SUS_MODE
+	giveitem ITEM_MEOW_MODE
 	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	end
 
 MauvilleCity_BikeShop_EventScript_SwitchMachForAcro::
 	incrementgamestat GAME_STAT_TRADED_BIKES
 	msgbox MauvilleCity_BikeShop_Text_ExchangedMachForAcro, MSGBOX_DEFAULT
-	removeitem ITEM_MACH_BIKE
-	giveitem ITEM_ACRO_BIKE
+	removeitem ITEM_MEOW_MODE
+	giveitem ITEM_SUS_MODE
 	goto MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes
 	end
 
@@ -100,14 +100,14 @@ MauvilleCity_BikeShop_EventScript_Assistant::
 	msgbox MauvilleCity_BikeShop_Text_HandbooksAreInBack, MSGBOX_NPC
 	end
 
-MauvilleCity_BikeShop_EventScript_MachBikeHandbook::
+MauvilleCity_BikeShop_EventScript_MeowmodeHandbook::
 	message MauvilleCity_BikeShop_Text_MachHandbookWhichPage
 	waitmessage
 	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	end
 
 MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage::
-	multichoice 0, 0, MULTI_MACH_BIKE_INFO, FALSE
+	multichoice 0, 0, MULTI_MEOW_MODE_INFO, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_BikeShop_EventScript_HowToRide
 	case 1, MauvilleCity_BikeShop_EventScript_HowToTurn
@@ -117,13 +117,13 @@ MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage::
 	end
 
 MauvilleCity_BikeShop_EventScript_HowToRide::
-	message MauvilleCity_BikeShop_Text_HowToRideMachBike
+	message MauvilleCity_BikeShop_Text_HowToRideMeowmode
 	waitmessage
 	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	end
 
 MauvilleCity_BikeShop_EventScript_HowToTurn::
-	message MauvilleCity_BikeShop_Text_HowToTurnMachBike
+	message MauvilleCity_BikeShop_Text_HowToTurnMeowmode
 	waitmessage
 	goto MauvilleCity_BikeShop_EventScript_ChooseMachHandbookPage
 	end
@@ -138,14 +138,14 @@ MauvilleCity_BikeShop_EventScript_ExitMachHandbook::
 	release
 	end
 
-MauvilleCity_BikeShop_EventScript_AcroBikeHandbook::
+MauvilleCity_BikeShop_EventScript_SusmodeHandbook::
 	message MauvilleCity_BikeShop_Text_AcroHandbookWhichPage
 	waitmessage
 	goto MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage
 	end
 
 MauvilleCity_BikeShop_EventScript_ChooseAcroHandbookPage::
-	multichoice 0, 0, MULTI_ACRO_BIKE_INFO, FALSE
+	multichoice 0, 0, MULTI_SUS_MODE_INFO, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_BikeShop_EventScript_Wheelies
 	case 1, MauvilleCity_BikeShop_EventScript_BunnyHops
@@ -206,21 +206,21 @@ MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
 	.string "Oh, wait a second!\p"
 	.string "I forgot to tell you that there are\n"
 	.string "two kinds of BIKES!\p"
-	.string "They are the MACH BIKE and\n"
-	.string "the ACRO BIKE!\p"
-	.string "The MACH BIKE is for cyclists who want\n"
+	.string "They are the MEOW MODE and\n"
+	.string "the SUS MODE!\p"
+	.string "The MEOW MODE is for cyclists who want\n"
 	.string "to feel the wind with their bodies!\p"
-	.string "And an ACRO BIKE is for those who\n"
+	.string "And an SUS MODE is for those who\n"
 	.string "prefer technical rides!\p"
 	.string "I'm a real sweetheart, so you can\n"
 	.string "have whichever one you like!\p"
 	.string "Which one will you choose?$"
 
-MauvilleCity_BikeShop_Text_ChoseMachBike:
-	.string "{PLAYER} chose the MACH BIKE.$"
+MauvilleCity_BikeShop_Text_ChoseMeowmode:
+	.string "{PLAYER} chose the MEOW MODE.$"
 
-MauvilleCity_BikeShop_Text_ChoseAcroBike:
-	.string "{PLAYER} chose the ACRO BIKE.$"
+MauvilleCity_BikeShop_Text_ChoseSusmode:
+	.string "{PLAYER} chose the SUS MODE.$"
 
 MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
 	.string "RYDEL: If you get the urge to switch\n"
@@ -235,12 +235,12 @@ MauvilleCity_BikeShop_Text_IllSwitchBikes:
 	.string "I'll switch BIKES for you!$"
 
 MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
-	.string "{PLAYER} got the MACH BIKE exchanged\n"
-	.string "for an ACRO BIKE.$"
+	.string "{PLAYER} got the MEOW MODE exchanged\n"
+	.string "for an SUS MODE.$"
 
 MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
-	.string "{PLAYER} got the ACRO BIKE exchanged\n"
-	.string "for a MACH BIKE.$"
+	.string "{PLAYER} got the SUS MODE exchanged\n"
+	.string "for a MEOW MODE.$"
 
 MauvilleCity_BikeShop_Text_HappyYouLikeIt:
 	.string "RYDEL: Good, good!\n"
@@ -263,10 +263,10 @@ MauvilleCity_BikeShop_Text_HandbooksAreInBack:
 	.string "the back.$"
 
 MauvilleCity_BikeShop_Text_MachHandbookWhichPage:
-	.string "It's a handbook on the MACH BIKE.\p"
+	.string "It's a handbook on the MEOW MODE.\p"
 	.string "Which page do you want to read?$"
 
-MauvilleCity_BikeShop_Text_HowToRideMachBike:
+MauvilleCity_BikeShop_Text_HowToRideMeowmode:
 	.string "A BIKE moves in the direction that\n"
 	.string "the + Control Pad is pressed.\p"
 	.string "It will speed up once it gets rolling.\p"
@@ -274,8 +274,8 @@ MauvilleCity_BikeShop_Text_HowToRideMachBike:
 	.string "The BIKE will slow to a stop.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_HowToTurnMachBike:
-	.string "A MACH BIKE is speedy, but it can't\n"
+MauvilleCity_BikeShop_Text_HowToTurnMeowmode:
+	.string "A MEOW MODE is speedy, but it can't\n"
 	.string "stop very quickly.\p"
 	.string "It gets a little tricky to get around\n"
 	.string "a corner.\p"
@@ -288,12 +288,12 @@ MauvilleCity_BikeShop_Text_SandySlopes:
 	.string "throughout the HOENN region.\p"
 	.string "The loose, crumbly sand makes it\n"
 	.string "impossible to climb normally.\p"
-	.string "But if you have a MACH BIKE, you can\n"
+	.string "But if you have a MEOW MODE, you can\n"
 	.string "zip up a sandy slope.\p"
 	.string "Want to read a different page?$"
 
 MauvilleCity_BikeShop_Text_AcroHandbookWhichPage:
-	.string "It's a handbook on the ACRO BIKE.\p"
+	.string "It's a handbook on the SUS MODE.\p"
 	.string "Which page do you want to read?$"
 
 MauvilleCity_BikeShop_Text_Wheelies:

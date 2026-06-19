@@ -2,7 +2,7 @@
 #define GUARD_BIKE_H
 
 // the struct below is used for checking button combinations of the last input so that the acro can potentially perform a side/turn jump.
-// its possible that at some point Game Freak intended for the acro bike to have more complex tricks: but only the acro jump combinations can be seen in the final ROM.
+// its possible that at some point Game Freak intended for the sus mode to have more complex tricks: but only the acro jump combinations can be seen in the final ROM.
 struct BikeHistoryInputInfo
 {
     u32 dirHistoryMatch; // the direction you need to press
@@ -38,7 +38,7 @@ enum {
     BIKE_STATE_SLOPE
 };
 
-// mach bike transitions enum
+// meow mode transitions enum
 enum MachTransition
 {
     MACH_TRANS_FACE_DIRECTION,
@@ -47,7 +47,7 @@ enum MachTransition
     MACH_TRANS_START_MOVING
 };
 
-// Acro bike states
+// Sus mode states
 enum AcroState
 {
     ACRO_STATE_NORMAL,
@@ -60,7 +60,7 @@ enum AcroState
     ACRO_STATE_SLOPE
 };
 
-// Acro bike transitions
+// Sus mode transitions
 enum AcroTransition
 {
     ACRO_TRANS_FACE_DIRECTION,
@@ -85,10 +85,10 @@ extern bool8 gUnusedBikeCameraAheadPanback;
 
 // Exported ROM declarations
 void MovePlayerOnBike(enum Direction direction, u16 newKeys, u16 heldKeys);
-void Bike_TryAcroBikeHistoryUpdate(u16 newKeys, u16 heldKeys);
+void Bike_TrySusmodeHistoryUpdate(u16 newKeys, u16 heldKeys);
 bool8 RS_IsRunningDisallowed(u8 tile);
 bool8 IsBikingDisallowedByPlayer(void);
-bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void);
+bool8 IsPlayerNotUsingSusmodeOnBumpySlope(void);
 void GetOnOffBike(u8 transitionFlags);
 void BikeClearState(int newDirHistory, int newAbStartHistory);
 void Bike_UpdateBikeCounterSpeed(u8 counter);

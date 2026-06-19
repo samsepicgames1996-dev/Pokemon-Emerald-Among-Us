@@ -11,39 +11,39 @@
 #include "constants/songs.h"
 
 // this file's functions
-static void MovePlayerOnMachBike(enum Direction, u16, u16);
-static enum MachTransition GetMachBikeTransition(enum Direction *);
-static void MachBikeTransition_FaceDirection(enum Direction);
-static void MachBikeTransition_TurnDirection(enum Direction);
-static void MachBikeTransition_TrySpeedUp(enum Direction);
-static void MachBikeTransition_TrySlowDown(enum Direction);
-static void MovePlayerOnAcroBike(enum Direction, u16, u16);
-static enum AcroTransition CheckMovementInputAcroBike(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputWheelieStanding(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputBunnyHop(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputSidewaysJump(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInputTurnJump(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *, u16, u16);
-static void AcroBikeTransition_FaceDirection(enum Direction);
-static void AcroBikeTransition_TurnDirection(enum Direction);
-static void AcroBikeTransition_Moving(enum Direction);
-static void AcroBikeTransition_NormalToWheelie(enum Direction);
-static void AcroBikeTransition_WheelieToNormal(enum Direction);
-static void AcroBikeTransition_WheelieIdle(enum Direction);
-static void AcroBikeTransition_WheelieHoppingStanding(enum Direction);
-static void AcroBikeTransition_WheelieHoppingMoving(enum Direction);
-static void AcroBikeTransition_SideJump(enum Direction);
-static void AcroBikeTransition_TurnJump(enum Direction);
-static void AcroBikeTransition_WheelieMoving(enum Direction);
-static void AcroBikeTransition_WheelieRisingMoving(enum Direction);
-static void AcroBikeTransition_WheelieLoweringMoving(enum Direction);
-static void AcroBikeTransition_Downhill(enum Direction);
-static void AcroBikeTransition_Uphill(enum Direction);
-static void AcroBike_TryHistoryUpdate(u16, u16);
-static u8 AcroBike_GetJumpDirection(void);
+static void MovePlayerOnMeowmode(enum Direction, u16, u16);
+static enum MachTransition GetMeowmodeTransition(enum Direction *);
+static void MeowmodeTransition_FaceDirection(enum Direction);
+static void MeowmodeTransition_TurnDirection(enum Direction);
+static void MeowmodeTransition_TrySpeedUp(enum Direction);
+static void MeowmodeTransition_TrySlowDown(enum Direction);
+static void MovePlayerOnSusmode(enum Direction, u16, u16);
+static enum AcroTransition CheckMovementInputSusmode(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputNormal(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputTurning(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputWheelieStanding(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputBunnyHop(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputWheelieMoving(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputSidewaysJump(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInputTurnJump(enum Direction *, u16, u16);
+static enum AcroTransition SusmodeHandleInput_Slope(enum Direction *, u16, u16);
+static void SusmodeTransition_FaceDirection(enum Direction);
+static void SusmodeTransition_TurnDirection(enum Direction);
+static void SusmodeTransition_Moving(enum Direction);
+static void SusmodeTransition_NormalToWheelie(enum Direction);
+static void SusmodeTransition_WheelieToNormal(enum Direction);
+static void SusmodeTransition_WheelieIdle(enum Direction);
+static void SusmodeTransition_WheelieHoppingStanding(enum Direction);
+static void SusmodeTransition_WheelieHoppingMoving(enum Direction);
+static void SusmodeTransition_SideJump(enum Direction);
+static void SusmodeTransition_TurnJump(enum Direction);
+static void SusmodeTransition_WheelieMoving(enum Direction);
+static void SusmodeTransition_WheelieRisingMoving(enum Direction);
+static void SusmodeTransition_WheelieLoweringMoving(enum Direction);
+static void SusmodeTransition_Downhill(enum Direction);
+static void SusmodeTransition_Uphill(enum Direction);
+static void Susmode_TryHistoryUpdate(u16, u16);
+static u8 Susmode_GetJumpDirection(void);
 static void Bike_UpdateDirTimerHistory(enum Direction);
 static void Bike_UpdateABStartSelectHistory(u8);
 static enum Direction Bike_DPadToDirection(u16);
@@ -71,7 +71,7 @@ static u8 StandardBikeInputHandler_Slope(u8 *, u16, u16);
     A bike transition is a type of callback for the bike that actually
     modifies the bicycle's direction or momentum or otherwise movement.
     Alternatively, a bike may also have input handlers which process the
-    bike transition to call: the acro bike has input handlers while the mach
+    bike transition to call: the sus mode has input handlers while the mach
     bike does not. This is because the Acro needs to know the button inputs
     for its complex tricks and actions.
 */
@@ -92,78 +92,78 @@ static u8 (*const sStandardBikeInputHandlers[])(u8 *, u16, u16) =
     [BIKE_STATE_SLOPE]   = StandardBikeInputHandler_Slope,
 };
 
-static void (*const sMachBikeTransitions[])(enum Direction) =
+static void (*const sMeowmodeTransitions[])(enum Direction) =
 {
-    MachBikeTransition_FaceDirection, // Face vs Turn: Face has no anim while Turn does. Turn checks for collision because if you turn right as opposed to face right, if there is a wall there, turn will make a bonk sound effect while face will not.
-    MachBikeTransition_TurnDirection,
-    MachBikeTransition_TrySpeedUp,
-    MachBikeTransition_TrySlowDown,
+    MeowmodeTransition_FaceDirection, // Face vs Turn: Face has no anim while Turn does. Turn checks for collision because if you turn right as opposed to face right, if there is a wall there, turn will make a bonk sound effect while face will not.
+    MeowmodeTransition_TurnDirection,
+    MeowmodeTransition_TrySpeedUp,
+    MeowmodeTransition_TrySlowDown,
 };
 
-// bikeFrameCounter is input which is represented by sMachBikeSpeeds in order
-static void (*const sMachBikeSpeedCallbacks[])(enum Direction) =
+// bikeFrameCounter is input which is represented by sMeowmodeSpeeds in order
+static void (*const sMeowmodeSpeedCallbacks[])(enum Direction) =
 {
     PlayerWalkNormal,
     PlayerWalkFast,
     PlayerWalkFaster,
 };
 
-static void (*const sAcroBikeTransitions[])(enum Direction) =
+static void (*const sSusmodeTransitions[])(enum Direction) =
 {
-    [ACRO_TRANS_FACE_DIRECTION]           = AcroBikeTransition_FaceDirection,
-    [ACRO_TRANS_TURN_DIRECTION]           = AcroBikeTransition_TurnDirection,
-    [ACRO_TRANS_MOVING]                   = AcroBikeTransition_Moving,
-    [ACRO_TRANS_NORMAL_TO_WHEELIE]        = AcroBikeTransition_NormalToWheelie,
-    [ACRO_TRANS_WHEELIE_TO_NORMAL]        = AcroBikeTransition_WheelieToNormal,
-    [ACRO_TRANS_WHEELIE_IDLE]             = AcroBikeTransition_WheelieIdle,
-    [ACRO_TRANS_WHEELIE_HOPPING_STANDING] = AcroBikeTransition_WheelieHoppingStanding,
-    [ACRO_TRANS_WHEELIE_HOPPING_MOVING]   = AcroBikeTransition_WheelieHoppingMoving,
-    [ACRO_TRANS_SIDE_JUMP]                = AcroBikeTransition_SideJump,
-    [ACRO_TRANS_TURN_JUMP]                = AcroBikeTransition_TurnJump,
-    [ACRO_TRANS_WHEELIE_MOVING]           = AcroBikeTransition_WheelieMoving,
-    [ACRO_TRANS_WHEELIE_RISING_MOVING]    = AcroBikeTransition_WheelieRisingMoving,
-    [ACRO_TRANS_WHEELIE_LOWERING_MOVING]  = AcroBikeTransition_WheelieLoweringMoving,
-    [ACRO_TRANS_DOWNHILL]                 = AcroBikeTransition_Downhill,
-    [ACRO_TRANS_UPHILL]                   = AcroBikeTransition_Uphill,
+    [ACRO_TRANS_FACE_DIRECTION]           = SusmodeTransition_FaceDirection,
+    [ACRO_TRANS_TURN_DIRECTION]           = SusmodeTransition_TurnDirection,
+    [ACRO_TRANS_MOVING]                   = SusmodeTransition_Moving,
+    [ACRO_TRANS_NORMAL_TO_WHEELIE]        = SusmodeTransition_NormalToWheelie,
+    [ACRO_TRANS_WHEELIE_TO_NORMAL]        = SusmodeTransition_WheelieToNormal,
+    [ACRO_TRANS_WHEELIE_IDLE]             = SusmodeTransition_WheelieIdle,
+    [ACRO_TRANS_WHEELIE_HOPPING_STANDING] = SusmodeTransition_WheelieHoppingStanding,
+    [ACRO_TRANS_WHEELIE_HOPPING_MOVING]   = SusmodeTransition_WheelieHoppingMoving,
+    [ACRO_TRANS_SIDE_JUMP]                = SusmodeTransition_SideJump,
+    [ACRO_TRANS_TURN_JUMP]                = SusmodeTransition_TurnJump,
+    [ACRO_TRANS_WHEELIE_MOVING]           = SusmodeTransition_WheelieMoving,
+    [ACRO_TRANS_WHEELIE_RISING_MOVING]    = SusmodeTransition_WheelieRisingMoving,
+    [ACRO_TRANS_WHEELIE_LOWERING_MOVING]  = SusmodeTransition_WheelieLoweringMoving,
+    [ACRO_TRANS_DOWNHILL]                 = SusmodeTransition_Downhill,
+    [ACRO_TRANS_UPHILL]                   = SusmodeTransition_Uphill,
 };
 
-static enum AcroTransition (*const sAcroBikeInputHandlers[])(enum Direction *, u16, u16) =
+static enum AcroTransition (*const sSusmodeInputHandlers[])(enum Direction *, u16, u16) =
 {
-    [ACRO_STATE_NORMAL]           = AcroBikeHandleInputNormal,
-    [ACRO_STATE_TURNING]          = AcroBikeHandleInputTurning,
-    [ACRO_STATE_WHEELIE_STANDING] = AcroBikeHandleInputWheelieStanding,
-    [ACRO_STATE_BUNNY_HOP]        = AcroBikeHandleInputBunnyHop,
-    [ACRO_STATE_WHEELIE_MOVING]   = AcroBikeHandleInputWheelieMoving,
-    [ACRO_STATE_SIDE_JUMP]        = AcroBikeHandleInputSidewaysJump,
-    [ACRO_STATE_TURN_JUMP]        = AcroBikeHandleInputTurnJump,
-    [ACRO_STATE_SLOPE]            = AcroBikeHandleInput_Slope,
+    [ACRO_STATE_NORMAL]           = SusmodeHandleInputNormal,
+    [ACRO_STATE_TURNING]          = SusmodeHandleInputTurning,
+    [ACRO_STATE_WHEELIE_STANDING] = SusmodeHandleInputWheelieStanding,
+    [ACRO_STATE_BUNNY_HOP]        = SusmodeHandleInputBunnyHop,
+    [ACRO_STATE_WHEELIE_MOVING]   = SusmodeHandleInputWheelieMoving,
+    [ACRO_STATE_SIDE_JUMP]        = SusmodeHandleInputSidewaysJump,
+    [ACRO_STATE_TURN_JUMP]        = SusmodeHandleInputTurnJump,
+    [ACRO_STATE_SLOPE]            = SusmodeHandleInput_Slope,
 };
 
-// used with bikeFrameCounter from mach bike
-static const enum PlayerSpeed sMachBikeSpeeds[] = {PLAYER_SPEED_NORMAL, PLAYER_SPEED_FAST, PLAYER_SPEED_FASTEST};
+// used with bikeFrameCounter from meow mode
+static const enum PlayerSpeed sMeowmodeSpeeds[] = {PLAYER_SPEED_NORMAL, PLAYER_SPEED_FAST, PLAYER_SPEED_FASTEST};
 
 // this is a list of timers to compare against later, terminated with 0. the only timer being compared against is 4 frames in this list.
-static const u8 sAcroBikeJumpTimerList[] = {4, 0};
+static const u8 sSusmodeJumpTimerList[] = {4, 0};
 
-// this is a list of history inputs to do in order to do the check to retrieve a jump direction for acro bike. it seems to be an extensible list, so its possible that Game Freak may have intended for the Acro Bike to have more complex tricks at some point. The final list only has the acro jump.
-static const struct BikeHistoryInputInfo sAcroBikeTricksList[] =
+// this is a list of history inputs to do in order to do the check to retrieve a jump direction for sus mode. it seems to be an extensible list, so its possible that Game Freak may have intended for the Sus mode to have more complex tricks at some point. The final list only has the acro jump.
+static const struct BikeHistoryInputInfo sSusmodeTricksList[] =
 {
     // the 0xF is a mask performed with each byte of the array in order to perform the check on only the last entry of the history list, otherwise the check wouldn't work as there can be 0xF0 as opposed to 0x0F.
-    {DIR_SOUTH, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_SOUTH},
-    {DIR_NORTH, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_NORTH},
-    {DIR_WEST, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_WEST},
-    {DIR_EAST, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_EAST},
+    {DIR_SOUTH, B_BUTTON, 0xF, 0xF, sSusmodeJumpTimerList, sSusmodeJumpTimerList, DIR_SOUTH},
+    {DIR_NORTH, B_BUTTON, 0xF, 0xF, sSusmodeJumpTimerList, sSusmodeJumpTimerList, DIR_NORTH},
+    {DIR_WEST, B_BUTTON, 0xF, 0xF, sSusmodeJumpTimerList, sSusmodeJumpTimerList, DIR_WEST},
+    {DIR_EAST, B_BUTTON, 0xF, 0xF, sSusmodeJumpTimerList, sSusmodeJumpTimerList, DIR_EAST},
 };
 
 // code
 void MovePlayerOnBike(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
-    if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE) && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MEOW_MODE) && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SUS_MODE))
         MovePlayerOnStandardBike(direction, newKeys, heldKeys);
-    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
-        MovePlayerOnMachBike(direction, newKeys, heldKeys);
+    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MEOW_MODE)
+        MovePlayerOnMeowmode(direction, newKeys, heldKeys);
     else
-        MovePlayerOnAcroBike(direction, newKeys, heldKeys);
+        MovePlayerOnSusmode(direction, newKeys, heldKeys);
 }
 
 static void MovePlayerOnStandardBike(u8 direction, u16 newKeys, u16 heldKeys)
@@ -173,7 +173,7 @@ static void MovePlayerOnStandardBike(u8 direction, u16 newKeys, u16 heldKeys)
 
 static u8 GetStandardBikeTransitionId(u8 *direction, u16 newKeys, u16 heldKeys)
 {
-    return sStandardBikeInputHandlers[gPlayerAvatar.acroBikeState](direction, newKeys, heldKeys);
+    return sStandardBikeInputHandlers[gPlayerAvatar.susmodeState](direction, newKeys, heldKeys);
 }
 
 static u8 StandardBikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 heldKeys)
@@ -199,7 +199,7 @@ static u8 StandardBikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 held
     {
         if (!JOY_HELD(B_BUTTON))
         {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
+            gPlayerAvatar.susmodeState = BIKE_STATE_SLOPE;
             gPlayerAvatar.runningState = MOVING;
             if (*direction_p < DIR_NORTH)
                 return BIKE_TRANS_DOWNHILL;
@@ -210,7 +210,7 @@ static u8 StandardBikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 held
         {
             if (*direction_p != DIR_NONE)
             {
-                gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
+                gPlayerAvatar.susmodeState = BIKE_STATE_SLOPE;
                 gPlayerAvatar.runningState = MOVING;
                 return BIKE_TRANS_UPHILL;
             }
@@ -226,7 +226,7 @@ static u8 StandardBikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 held
     {
         if (*direction_p != direction && gPlayerAvatar.runningState != MOVING)
         {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_TURNING;
+            gPlayerAvatar.susmodeState = BIKE_STATE_TURNING;
             gPlayerAvatar.newDirBackup = *direction_p;
             gPlayerAvatar.runningState = NOT_MOVING;
             return GetStandardBikeTransitionId(direction_p, newKeys, heldKeys);
@@ -243,7 +243,7 @@ static u8 StandardBikeInputHandler_Turning(u8 *direction_p, u16 newKeys, u16 hel
 {
     *direction_p = gPlayerAvatar.newDirBackup;
     gPlayerAvatar.runningState = TURN_DIRECTION;
-    gPlayerAvatar.acroBikeState = BIKE_STATE_NORMAL;
+    gPlayerAvatar.susmodeState = BIKE_STATE_NORMAL;
     Bike_SetBikeStill();
     return BIKE_TRANS_TURNING;
 }
@@ -256,7 +256,7 @@ static u8 StandardBikeInputHandler_Slope(u8 *direction_p, u16 newKeys, u16 heldK
     {
         if (*direction_p != direction)
         {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_TURNING;
+            gPlayerAvatar.susmodeState = BIKE_STATE_TURNING;
             gPlayerAvatar.newDirBackup = *direction_p;
             gPlayerAvatar.runningState = NOT_MOVING;
             return GetStandardBikeTransitionId(direction_p, newKeys, heldKeys);
@@ -264,14 +264,14 @@ static u8 StandardBikeInputHandler_Slope(u8 *direction_p, u16 newKeys, u16 heldK
         else
         {
             gPlayerAvatar.runningState = MOVING;
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
+            gPlayerAvatar.susmodeState = BIKE_STATE_SLOPE;
             if (*direction_p < DIR_NORTH)
                 return BIKE_TRANS_DOWNHILL;
             else
                 return BIKE_TRANS_UPHILL;
         }
     }
-    gPlayerAvatar.acroBikeState = BIKE_STATE_NORMAL;
+    gPlayerAvatar.susmodeState = BIKE_STATE_NORMAL;
     if (*direction_p == DIR_NONE)
     {
         *direction_p = direction;
@@ -306,7 +306,7 @@ static void StandardBikeTransition_MoveDirection(u8 direction)
 
     if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
     {
-        AcroBikeTransition_FaceDirection(playerObjEvent->movementDirection);
+        SusmodeTransition_FaceDirection(playerObjEvent->movementDirection);
         return;
     }
     collision = GetBikeCollision(direction);
@@ -344,13 +344,13 @@ static void StandardBikeTransition_Uphill(u8 direction)
         PlayerWalkNormal(direction);
 }
 
-static void MovePlayerOnMachBike(enum Direction direction, u16 newKeys, u16 heldKeys)
+static void MovePlayerOnMeowmode(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
-    sMachBikeTransitions[GetMachBikeTransition(&direction)](direction);
+    sMeowmodeTransitions[GetMeowmodeTransition(&direction)](direction);
 }
 
 // dirTraveling is a variable that is DIR_NONE when the player is standing still.
-static enum MachTransition GetMachBikeTransition(enum Direction *dirTraveling)
+static enum MachTransition GetMeowmodeTransition(enum Direction *dirTraveling)
 {
     // if the dir updated before this function, get the relevent new direction to check later.
     enum Direction direction = GetPlayerMovementDirection();
@@ -404,13 +404,13 @@ static enum MachTransition GetMachBikeTransition(enum Direction *dirTraveling)
 }
 
 // the difference between face direction and turn direction is that one changes direction while the other does the animation of turning as well as changing direction.
-static void MachBikeTransition_FaceDirection(enum Direction direction)
+static void MeowmodeTransition_FaceDirection(enum Direction direction)
 {
     PlayerFaceDirection(direction);
     Bike_SetBikeStill();
 }
 
-static void MachBikeTransition_TurnDirection(enum Direction direction)
+static void MeowmodeTransition_TurnDirection(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -421,11 +421,11 @@ static void MachBikeTransition_TurnDirection(enum Direction direction)
     }
     else
     {
-        MachBikeTransition_FaceDirection(playerObjEvent->facingDirection);
+        MeowmodeTransition_FaceDirection(playerObjEvent->facingDirection);
     }
 }
 
-static void MachBikeTransition_TrySpeedUp(enum Direction direction)
+static void MeowmodeTransition_TrySpeedUp(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     enum Collision collision;
@@ -434,9 +434,9 @@ static void MachBikeTransition_TrySpeedUp(enum Direction direction)
     {
         // we cannot go forward, so either slow down or, if we are stopped, idle face direction.
         if (gPlayerAvatar.bikeSpeed)
-            MachBikeTransition_TrySlowDown(playerObjEvent->movementDirection);
+            MeowmodeTransition_TrySlowDown(playerObjEvent->movementDirection);
         else
-            MachBikeTransition_FaceDirection(playerObjEvent->movementDirection);
+            MeowmodeTransition_FaceDirection(playerObjEvent->movementDirection);
     }
     else
     {
@@ -460,19 +460,19 @@ static void MachBikeTransition_TrySpeedUp(enum Direction direction)
         }
         else
         {
-            // we did not hit anything that can slow us down, so perform the advancement callback depending on the bikeFrameCounter and try to increase the mach bike's speed.
+            // we did not hit anything that can slow us down, so perform the advancement callback depending on the bikeFrameCounter and try to increase the meow mode's speed.
             if (ObjectMovingOnRockStairs(playerObjEvent, direction) && gPlayerAvatar.bikeFrameCounter > 1)
                 gPlayerAvatar.bikeFrameCounter--;
 
-            sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
+            sMeowmodeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
             gPlayerAvatar.bikeSpeed = gPlayerAvatar.bikeFrameCounter + (gPlayerAvatar.bikeFrameCounter >> 1); // same as dividing by 2, but compiler is insistent on >> 1
-            if (gPlayerAvatar.bikeFrameCounter < 2) // do not go faster than the last element in the mach bike array
+            if (gPlayerAvatar.bikeFrameCounter < 2) // do not go faster than the last element in the meow mode array
                 gPlayerAvatar.bikeFrameCounter++;
         }
     }
 }
 
-static void MachBikeTransition_TrySlowDown(enum Direction direction)
+static void MeowmodeTransition_TrySlowDown(enum Direction direction)
 {
     enum Collision collision;
 
@@ -498,22 +498,22 @@ static void MachBikeTransition_TrySlowDown(enum Direction direction)
     }
     else
     {
-        sMachBikeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
+        sMeowmodeSpeedCallbacks[gPlayerAvatar.bikeFrameCounter](direction);
     }
 }
 
-// the acro bike requires the input handler to be executed before the transition can.
-static void MovePlayerOnAcroBike(enum Direction newDirection, u16 newKeys, u16 heldKeys)
+// the sus mode requires the input handler to be executed before the transition can.
+static void MovePlayerOnSusmode(enum Direction newDirection, u16 newKeys, u16 heldKeys)
 {
-    sAcroBikeTransitions[CheckMovementInputAcroBike(&newDirection, newKeys, heldKeys)](newDirection);
+    sSusmodeTransitions[CheckMovementInputSusmode(&newDirection, newKeys, heldKeys)](newDirection);
 }
 
-static enum AcroTransition CheckMovementInputAcroBike(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition CheckMovementInputSusmode(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
-    return sAcroBikeInputHandlers[gPlayerAvatar.acroBikeState](newDirection, newKeys, heldKeys);
+    return sSusmodeInputHandlers[gPlayerAvatar.susmodeState](newDirection, newKeys, heldKeys);
 }
 
-static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputNormal(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     enum Direction direction = GetPlayerMovementDirection();
@@ -523,7 +523,7 @@ static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirectio
     {
         if (!JOY_HELD(B_BUTTON))
         {
-            gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
+            gPlayerAvatar.susmodeState = ACRO_STATE_SLOPE;
             gPlayerAvatar.runningState = MOVING;
             if (*newDirection < DIR_NORTH)
                 return ACRO_TRANS_DOWNHILL;
@@ -534,7 +534,7 @@ static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirectio
         {
             if (*newDirection != DIR_NONE)
             {
-                gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
+                gPlayerAvatar.susmodeState = ACRO_STATE_SLOPE;
                 gPlayerAvatar.runningState = MOVING;
                 return ACRO_TRANS_UPHILL;
             }
@@ -548,7 +548,7 @@ static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirectio
             //Do a wheelie.
             *newDirection = direction;
             gPlayerAvatar.runningState = NOT_MOVING;
-            gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
+            gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_STANDING;
             return ACRO_TRANS_NORMAL_TO_WHEELIE;
         }
         else
@@ -561,21 +561,21 @@ static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirectio
     if (*newDirection == direction && (heldKeys & B_BUTTON) && gPlayerAvatar.bikeSpeed == PLAYER_SPEED_STANDING)
     {
         gPlayerAvatar.bikeSpeed++;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_MOVING;
+        gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_MOVING;
         return ACRO_TRANS_WHEELIE_RISING_MOVING;
     }
     if (*newDirection != direction && gPlayerAvatar.runningState != MOVING)
     {
-        gPlayerAvatar.acroBikeState = ACRO_STATE_TURNING;
+        gPlayerAvatar.susmodeState = ACRO_STATE_TURNING;
         gPlayerAvatar.newDirBackup = *newDirection;
         gPlayerAvatar.runningState = NOT_MOVING;
-        return CheckMovementInputAcroBike(newDirection, newKeys, heldKeys);
+        return CheckMovementInputSusmode(newDirection, newKeys, heldKeys);
     }
     gPlayerAvatar.runningState = MOVING;
     return ACRO_TRANS_MOVING;
 }
 
-static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputTurning(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     enum Direction direction;
 
@@ -586,27 +586,27 @@ static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *newDirecti
     if (gPlayerAvatar.bikeFrameCounter > 6) // ... because it takes 6 frames to advance 1 tile.
     {
         gPlayerAvatar.runningState = TURN_DIRECTION;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+        gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
         Bike_SetBikeStill();
         return ACRO_TRANS_TURN_DIRECTION;
     }
     direction = GetPlayerMovementDirection();
-    if (*newDirection == AcroBike_GetJumpDirection())
+    if (*newDirection == Susmode_GetJumpDirection())
     {
-        Bike_SetBikeStill(); // Bike_SetBikeStill sets speed to standing, but the next line immediately overrides it. could have just reset acroBikeState to 0 here instead of wasting a jump.
+        Bike_SetBikeStill(); // Bike_SetBikeStill sets speed to standing, but the next line immediately overrides it. could have just reset susmodeState to 0 here instead of wasting a jump.
         gPlayerAvatar.bikeSpeed = PLAYER_SPEED_NORMAL;
         if (*newDirection == GetOppositeDirection(direction))
         {
             // do a turn jump.
             // no need to update runningState, didnt move.
-            gPlayerAvatar.acroBikeState = ACRO_STATE_TURN_JUMP;
+            gPlayerAvatar.susmodeState = ACRO_STATE_TURN_JUMP;
             return ACRO_TRANS_TURN_JUMP;
         }
         else
         {
             // do a sideways jump.
             gPlayerAvatar.runningState = MOVING; // we need to move, set state to moving.
-            gPlayerAvatar.acroBikeState = ACRO_STATE_SIDE_JUMP;
+            gPlayerAvatar.susmodeState = ACRO_STATE_SIDE_JUMP;
             return ACRO_TRANS_SIDE_JUMP;
         }
     }
@@ -614,7 +614,7 @@ static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *newDirecti
     return ACRO_TRANS_FACE_DIRECTION;
 }
 
-static enum AcroTransition AcroBikeHandleInputWheelieStanding(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputWheelieStanding(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     enum Direction direction;
     struct ObjectEvent *playerObjEvent;
@@ -636,7 +636,7 @@ static enum AcroTransition AcroBikeHandleInputWheelieStanding(enum Direction *ne
         {
             // Go back to normal on flat ground
             *newDirection = direction;
-            gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+            gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
             Bike_SetBikeStill();
             return ACRO_TRANS_WHEELIE_TO_NORMAL;
         }
@@ -644,14 +644,14 @@ static enum AcroTransition AcroBikeHandleInputWheelieStanding(enum Direction *ne
     if (gPlayerAvatar.bikeFrameCounter >= 40)
     {
         *newDirection = direction;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_BUNNY_HOP;
+        gPlayerAvatar.susmodeState = ACRO_STATE_BUNNY_HOP;
         Bike_SetBikeStill();
         return ACRO_TRANS_WHEELIE_HOPPING_STANDING;
     }
     if (*newDirection == direction)
     {
         gPlayerAvatar.runningState = MOVING;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_MOVING;
+        gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_MOVING;
         Bike_SetBikeStill();
         return ACRO_TRANS_WHEELIE_MOVING;
     }
@@ -664,7 +664,7 @@ static enum AcroTransition AcroBikeHandleInputWheelieStanding(enum Direction *ne
     return ACRO_TRANS_WHEELIE_IDLE;
 }
 
-static enum AcroTransition AcroBikeHandleInputBunnyHop(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputBunnyHop(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     enum Direction direction;
     struct ObjectEvent *playerObjEvent;
@@ -678,15 +678,15 @@ static enum AcroTransition AcroBikeHandleInputBunnyHop(enum Direction *newDirect
         if (MetatileBehavior_IsBumpySlope(playerObjEvent->currentMetatileBehavior))
         {
             // even though B was released, dont undo the wheelie on the bumpy slope.
-            gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
-            return CheckMovementInputAcroBike(newDirection, newKeys, heldKeys);
+            gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_STANDING;
+            return CheckMovementInputSusmode(newDirection, newKeys, heldKeys);
         }
         else
         {
             // .. otherwise, go back to normal on flat ground
             *newDirection = direction;
             gPlayerAvatar.runningState = NOT_MOVING;
-            gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+            gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
             return ACRO_TRANS_WHEELIE_TO_NORMAL;
         }
     }
@@ -711,7 +711,7 @@ static enum AcroTransition AcroBikeHandleInputBunnyHop(enum Direction *newDirect
     return ACRO_TRANS_WHEELIE_HOPPING_MOVING;
 }
 
-static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputWheelieMoving(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     enum Direction direction;
     struct ObjectEvent *playerObjEvent;
@@ -725,7 +725,7 @@ static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *newD
         if (!MetatileBehavior_IsBumpySlope(playerObjEvent->currentMetatileBehavior))
         {
             // we let go of B and arent on a bumpy slope, set state to normal because now we need to handle this
-            gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+            gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
             if (*newDirection == DIR_NONE)
             {
                 // we stopped moving but are turning, still try to lower the wheelie in place.
@@ -744,15 +744,15 @@ static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *newD
             return ACRO_TRANS_WHEELIE_LOWERING_MOVING;
         }
         // please do not undo the wheelie on a bumpy slope
-        gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
-        return CheckMovementInputAcroBike(newDirection, newKeys, heldKeys);
+        gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_STANDING;
+        return CheckMovementInputSusmode(newDirection, newKeys, heldKeys);
     }
     // we are still holding B.
     if (*newDirection == DIR_NONE)
     {
         // idle the wheelie in place because we're holding B without moving.
         *newDirection = direction;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
+        gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_STANDING;
         gPlayerAvatar.runningState = NOT_MOVING;
         Bike_SetBikeStill();
         return ACRO_TRANS_WHEELIE_IDLE;
@@ -766,23 +766,23 @@ static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *newD
     return ACRO_TRANS_WHEELIE_MOVING;
 }
 
-static enum AcroTransition AcroBikeHandleInputSidewaysJump(enum Direction *ptr, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputSidewaysJump(enum Direction *ptr, u16 newKeys, u16 heldKeys)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     playerObjEvent->facingDirectionLocked = 0;
     SetObjectEventDirection(playerObjEvent, playerObjEvent->facingDirection);
-    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
-    return CheckMovementInputAcroBike(ptr, newKeys, heldKeys);
+    gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
+    return CheckMovementInputSusmode(ptr, newKeys, heldKeys);
 }
 
-static enum AcroTransition AcroBikeHandleInputTurnJump(enum Direction *ptr, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInputTurnJump(enum Direction *ptr, u16 newKeys, u16 heldKeys)
 {
-    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
-    return CheckMovementInputAcroBike(ptr, newKeys, heldKeys);
+    gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
+    return CheckMovementInputSusmode(ptr, newKeys, heldKeys);
 }
 
-static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *direction_p, u16 newKeys, u16 heldKeys)
+static enum AcroTransition SusmodeHandleInput_Slope(enum Direction *direction_p, u16 newKeys, u16 heldKeys)
 {
     u8 direction = GetPlayerMovementDirection();
     u8 playerObjEventId = gPlayerAvatar.objectEventId;
@@ -790,22 +790,22 @@ static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *direction_p
     {
         if (*direction_p != direction && gPlayerAvatar.runningState != MOVING)
         {
-            gPlayerAvatar.acroBikeState = ACRO_STATE_TURNING;
+            gPlayerAvatar.susmodeState = ACRO_STATE_TURNING;
             gPlayerAvatar.newDirBackup = *direction_p;
             gPlayerAvatar.runningState = NOT_MOVING;
-            return CheckMovementInputAcroBike(direction_p, newKeys, heldKeys);
+            return CheckMovementInputSusmode(direction_p, newKeys, heldKeys);
         }
         else
         {
             gPlayerAvatar.runningState = MOVING;
-            gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
+            gPlayerAvatar.susmodeState = ACRO_STATE_SLOPE;
             if (*direction_p < DIR_NORTH)
                 return ACRO_TRANS_DOWNHILL;
             else
                 return ACRO_TRANS_UPHILL;
         }
     }
-    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+    gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
     if (*direction_p == DIR_NONE)
     {
         *direction_p = direction;
@@ -819,12 +819,12 @@ static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *direction_p
     }
 }
 
-static void AcroBikeTransition_FaceDirection(enum Direction direction)
+static void SusmodeTransition_FaceDirection(enum Direction direction)
 {
     PlayerFaceDirection(direction);
 }
 
-static void AcroBikeTransition_TurnDirection(enum Direction direction)
+static void SusmodeTransition_TurnDirection(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -833,14 +833,14 @@ static void AcroBikeTransition_TurnDirection(enum Direction direction)
     PlayerFaceDirection(direction);
 }
 
-static void AcroBikeTransition_Moving(enum Direction direction)
+static void SusmodeTransition_Moving(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
     {
-        AcroBikeTransition_FaceDirection(playerObjEvent->movementDirection);
+        SusmodeTransition_FaceDirection(playerObjEvent->movementDirection);
         return;
     }
     collision = GetBikeCollision(direction);
@@ -862,7 +862,7 @@ static void AcroBikeTransition_Moving(enum Direction direction)
     }
 }
 
-static void AcroBikeTransition_NormalToWheelie(enum Direction direction)
+static void SusmodeTransition_NormalToWheelie(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -871,7 +871,7 @@ static void AcroBikeTransition_NormalToWheelie(enum Direction direction)
     PlayerStartWheelie(direction);
 }
 
-static void AcroBikeTransition_WheelieToNormal(enum Direction direction)
+static void SusmodeTransition_WheelieToNormal(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -880,7 +880,7 @@ static void AcroBikeTransition_WheelieToNormal(enum Direction direction)
     PlayerEndWheelie(direction);
 }
 
-static void AcroBikeTransition_WheelieIdle(enum Direction direction)
+static void SusmodeTransition_WheelieIdle(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -889,7 +889,7 @@ static void AcroBikeTransition_WheelieIdle(enum Direction direction)
     PlayerIdleWheelie(direction);
 }
 
-static void AcroBikeTransition_WheelieHoppingStanding(enum Direction direction)
+static void SusmodeTransition_WheelieHoppingStanding(enum Direction direction)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -898,14 +898,14 @@ static void AcroBikeTransition_WheelieHoppingStanding(enum Direction direction)
     PlayerStandingHoppingWheelie(direction);
 }
 
-static void AcroBikeTransition_WheelieHoppingMoving(enum Direction direction)
+static void SusmodeTransition_WheelieHoppingMoving(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
     {
-        AcroBikeTransition_WheelieHoppingStanding(playerObjEvent->movementDirection);
+        SusmodeTransition_WheelieHoppingStanding(playerObjEvent->movementDirection);
         return;
     }
     collision = GetBikeCollision(direction);
@@ -922,14 +922,14 @@ static void AcroBikeTransition_WheelieHoppingMoving(enum Direction direction)
         }
         if (collision < COLLISION_VERTICAL_RAIL)
         {
-            AcroBikeTransition_WheelieHoppingStanding(direction);
+            SusmodeTransition_WheelieHoppingStanding(direction);
             return;
         }
     }
     PlayerMovingHoppingWheelie(direction);
 }
 
-static void AcroBikeTransition_SideJump(enum Direction direction)
+static void SusmodeTransition_SideJump(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent;
@@ -941,12 +941,12 @@ static void AcroBikeTransition_SideJump(enum Direction direction)
             return;
         if (collision < COLLISION_ISOLATED_VERTICAL_RAIL)
         {
-            AcroBikeTransition_TurnDirection(direction);
+            SusmodeTransition_TurnDirection(direction);
             return;
         }
         if (WillPlayerCollideWithCollision(collision, direction) == FALSE)
         {
-            AcroBikeTransition_TurnDirection(direction);
+            SusmodeTransition_TurnDirection(direction);
             return;
         }
     }
@@ -956,12 +956,12 @@ static void AcroBikeTransition_SideJump(enum Direction direction)
     PlayerSetAnimId(GetJumpMovementAction(direction), COPY_MOVE_WALK);
 }
 
-static void AcroBikeTransition_TurnJump(enum Direction direction)
+static void SusmodeTransition_TurnJump(enum Direction direction)
 {
     PlayerAcroTurnJump(direction);
 }
 
-static void AcroBikeTransition_WheelieMoving(enum Direction direction)
+static void SusmodeTransition_WheelieMoving(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -996,7 +996,7 @@ static void AcroBikeTransition_WheelieMoving(enum Direction direction)
     gPlayerAvatar.runningState = MOVING;
 }
 
-static void AcroBikeTransition_WheelieRisingMoving(enum Direction direction)
+static void SusmodeTransition_WheelieRisingMoving(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -1031,7 +1031,7 @@ static void AcroBikeTransition_WheelieRisingMoving(enum Direction direction)
     gPlayerAvatar.runningState = MOVING;
 }
 
-static void AcroBikeTransition_WheelieLoweringMoving(enum Direction direction)
+static void SusmodeTransition_WheelieLoweringMoving(enum Direction direction)
 {
     enum Collision collision;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -1054,13 +1054,13 @@ static void AcroBikeTransition_WheelieLoweringMoving(enum Direction direction)
     PlayerEndWheelieWhileMoving(direction);
 }
 
-void Bike_TryAcroBikeHistoryUpdate(u16 newKeys, u16 heldKeys)
+void Bike_TrySusmodeHistoryUpdate(u16 newKeys, u16 heldKeys)
 {
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
-        AcroBike_TryHistoryUpdate(newKeys, heldKeys);
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SUS_MODE)
+        Susmode_TryHistoryUpdate(newKeys, heldKeys);
 }
 
-static void AcroBike_TryHistoryUpdate(u16 newKeys, u16 heldKeys) // newKeys is unused
+static void Susmode_TryHistoryUpdate(u16 newKeys, u16 heldKeys) // newKeys is unused
 {
     enum Direction direction = Bike_DPadToDirection(heldKeys);
 
@@ -1106,13 +1106,13 @@ static bool8 HasPlayerInputTakenLongerThanList(const u8 *dirTimerList, const u8 
     return TRUE;
 }
 
-static u8 AcroBike_GetJumpDirection(void)
+static u8 Susmode_GetJumpDirection(void)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sAcroBikeTricksList); i++)
+    for (i = 0; i < ARRAY_COUNT(sSusmodeTricksList); i++)
     {
-        const struct BikeHistoryInputInfo *historyInputInfo = &sAcroBikeTricksList[i];
+        const struct BikeHistoryInputInfo *historyInputInfo = &sSusmodeTricksList[i];
         u32 dirHistory = gPlayerAvatar.directionHistory;
         u32 abStartSelectHistory = gPlayerAvatar.abStartSelectHistory;
 
@@ -1159,7 +1159,7 @@ static enum Direction Bike_DPadToDirection(u16 heldKeys)
     return DIR_NONE;
 }
 
-static void AcroBikeTransition_Downhill(enum Direction v)
+static void SusmodeTransition_Downhill(enum Direction v)
 {
     u8 collision = GetBikeCollision(DIR_SOUTH);
 
@@ -1169,7 +1169,7 @@ static void AcroBikeTransition_Downhill(enum Direction v)
         PlayerJumpLedge(DIR_SOUTH);
 }
 
-static void AcroBikeTransition_Uphill(enum Direction direction)
+static void SusmodeTransition_Uphill(enum Direction direction)
 {
     if (GetBikeCollision(direction) == COLLISION_NONE)
         PlayerWalkNormal(direction);
@@ -1274,9 +1274,9 @@ bool8 IsBikingDisallowedByPlayer(void)
     return TRUE;
 }
 
-bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void)
+bool8 IsPlayerNotUsingSusmodeOnBumpySlope(void)
 {
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SUS_MODE)
         && MetatileBehavior_IsBumpySlope(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior))
         return FALSE;
     else
@@ -1285,7 +1285,7 @@ bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void)
 
 void GetOnOffBike(u8 transitionFlags)
 {
-    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MEOW_MODE | PLAYER_AVATAR_FLAG_SUS_MODE))
     {
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         Overworld_ClearSavedMusic();
@@ -1304,7 +1304,7 @@ void BikeClearState(int newDirHistory, int newAbStartHistory)
 {
     u8 i;
 
-    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+    gPlayerAvatar.susmodeState = ACRO_STATE_NORMAL;
     gPlayerAvatar.newDirBackup = DIR_NONE;
     gPlayerAvatar.bikeFrameCounter = 0;
     gPlayerAvatar.bikeSpeed = PLAYER_SPEED_STANDING;
@@ -1336,11 +1336,11 @@ enum PlayerSpeed GetPlayerSpeed(void)
     // because the player pressed a direction, it won't ever return a speed of 0 since this function returns the player's current speed.
     enum PlayerSpeed machSpeeds[3];
 
-    memcpy(machSpeeds, sMachBikeSpeeds, sizeof(machSpeeds));
+    memcpy(machSpeeds, sMeowmodeSpeeds, sizeof(machSpeeds));
 
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MEOW_MODE)
         return machSpeeds[gPlayerAvatar.bikeFrameCounter];
-    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SUS_MODE)
         return PLAYER_SPEED_FASTER;
     else if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_DASH))
         return PLAYER_SPEED_FAST;
@@ -1353,14 +1353,14 @@ void Bike_HandleBumpySlopeJump(void)
     s16 x, y;
     u8 tileBehavior;
 
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SUS_MODE)
     {
         PlayerGetDestCoords(&x, &y);
         tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
         if (MetatileBehavior_IsBumpySlope(tileBehavior))
         {
-            gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
-            PlayerUseAcroBikeOnBumpySlope(GetPlayerMovementDirection());
+            gPlayerAvatar.susmodeState = ACRO_STATE_WHEELIE_STANDING;
+            PlayerUseSusmodeOnBumpySlope(GetPlayerMovementDirection());
         }
     }
 }

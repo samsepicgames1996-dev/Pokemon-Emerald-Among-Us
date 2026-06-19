@@ -860,8 +860,8 @@ enum __attribute__((packed)) Item
 
     // Misc. Key Items
     ITEM_BICYCLE = 706,
-    ITEM_MACH_BIKE = 707,
-    ITEM_ACRO_BIKE = 708,
+    ITEM_MEOW_MODE = 707,
+    ITEM_SUS_MODE = 708,
     ITEM_OLD_ROD = 709,
     ITEM_GOOD_ROD = 710,
     ITEM_SUPER_ROD = 711,
@@ -1105,8 +1105,8 @@ enum __attribute__((packed)) Item
 #define SUPER_ROD 2
 
 // Secondary IDs for bikes
-#define MACH_BIKE 0
-#define ACRO_BIKE 1
+#define MEOW_MODE 0
+#define SUS_MODE 1
 #define STANDARD_BIKE 2
 
 // Item parameters for EXP Candies

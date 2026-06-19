@@ -216,7 +216,7 @@ static const struct MenuAction MultichoiceList_VendingMachine[] =
     {gText_Exit},
 };
 
-static const struct MenuAction MultichoiceList_MachBikeInfo[] =
+static const struct MenuAction MultichoiceList_MeowmodeInfo[] =
 {
     {COMPOUND_STRING("HOW TO RIDE")},
     {COMPOUND_STRING("HOW TO TURN")},
@@ -224,7 +224,7 @@ static const struct MenuAction MultichoiceList_MachBikeInfo[] =
     {gText_Exit},
 };
 
-static const struct MenuAction MultichoiceList_AcroBikeInfo[] =
+static const struct MenuAction MultichoiceList_SusmodeInfo[] =
 {
     {COMPOUND_STRING("WHEELIES")},
     {COMPOUND_STRING("BUNNY-HOPS")},
@@ -1144,8 +1144,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_UNUSED_40]                  = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_UNUSED_41]                  = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_VENDING_MACHINE]            = MULTICHOICE(MultichoiceList_VendingMachine),
-    [MULTI_MACH_BIKE_INFO]             = MULTICHOICE(MultichoiceList_MachBikeInfo),
-    [MULTI_ACRO_BIKE_INFO]             = MULTICHOICE(MultichoiceList_AcroBikeInfo),
+    [MULTI_MEOW_MODE_INFO]             = MULTICHOICE(MultichoiceList_MeowmodeInfo),
+    [MULTI_SUS_MODE_INFO]             = MULTICHOICE(MultichoiceList_SusmodeInfo),
     [MULTI_SATISFACTION]               = MULTICHOICE(MultichoiceList_Satisfaction),
     [MULTI_STERN_DEEPSEA]              = MULTICHOICE(MultichoiceList_SternDeepSea),
     [MULTI_UNUSED_ASH_VENDOR]          = MULTICHOICE(MultichoiceList_UnusedAshVendor),

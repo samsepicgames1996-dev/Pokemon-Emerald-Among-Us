@@ -1461,7 +1461,7 @@ static const union AnimCmd *const sAnimTable_BrendanMayNormal[] = {
     [ANIM_SPIN_EAST] = sAnim_SpinEast,
 };
 
-static const union AnimCmd *const sAnimTable_AcroBike[] = {
+static const union AnimCmd *const sAnimTable_Susmode[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -1622,7 +1622,7 @@ static const struct StepAnimTable sStepAnimTables[] = {
         .animPos = {1, 3, 0, 2},
     },
     {
-        .anims = sAnimTable_AcroBike,
+        .anims = sAnimTable_Susmode,
         .animPos = {1, 3, 0, 2},
     },
     {

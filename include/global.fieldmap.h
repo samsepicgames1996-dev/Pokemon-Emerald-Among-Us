@@ -333,8 +333,8 @@ struct ObjectEventGraphicsInfo
 
 enum {
     PLAYER_AVATAR_STATE_NORMAL,
-    PLAYER_AVATAR_STATE_MACH_BIKE,
-    PLAYER_AVATAR_STATE_ACRO_BIKE,
+    PLAYER_AVATAR_STATE_MEOW_MODE,
+    PLAYER_AVATAR_STATE_SUS_MODE,
     PLAYER_AVATAR_STATE_SURFING,
     PLAYER_AVATAR_STATE_UNDERWATER,
     PLAYER_AVATAR_STATE_FIELD_MOVE,
@@ -344,28 +344,28 @@ enum {
 };
 
 #define PLAYER_AVATAR_FLAG_ON_FOOT      (1 << 0)
-#define PLAYER_AVATAR_FLAG_MACH_BIKE    (1 << 1)
-#define PLAYER_AVATAR_FLAG_ACRO_BIKE    (1 << 2)
+#define PLAYER_AVATAR_FLAG_MEOW_MODE    (1 << 1)
+#define PLAYER_AVATAR_FLAG_SUS_MODE    (1 << 2)
 #define PLAYER_AVATAR_FLAG_SURFING      (1 << 3)
 #define PLAYER_AVATAR_FLAG_UNDERWATER   (1 << 4)
 #define PLAYER_AVATAR_FLAG_CONTROLLABLE (1 << 5)
 #define PLAYER_AVATAR_FLAG_FORCED_MOVE  (1 << 6)
 #define PLAYER_AVATAR_FLAG_DASH         (1 << 7)
 
-#define PLAYER_AVATAR_FLAG_BIKE        (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE)
+#define PLAYER_AVATAR_FLAG_BIKE        (PLAYER_AVATAR_FLAG_MEOW_MODE | PLAYER_AVATAR_FLAG_SUS_MODE)
 // Player avatar flags for which follower Pokémon are hidden
 #define FOLLOWER_INVISIBLE_FLAGS       (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER | \
                                         PLAYER_AVATAR_FLAG_BIKE | PLAYER_AVATAR_FLAG_FORCED_MOVE)
 
 enum
 {
-    ACRO_BIKE_NORMAL,
-    ACRO_BIKE_TURNING,
-    ACRO_BIKE_WHEELIE_STANDING,
-    ACRO_BIKE_BUNNY_HOP,
-    ACRO_BIKE_WHEELIE_MOVING,
-    ACRO_BIKE_STATE5,
-    ACRO_BIKE_STATE6,
+    SUS_MODE_NORMAL,
+    SUS_MODE_TURNING,
+    SUS_MODE_WHEELIE_STANDING,
+    SUS_MODE_BUNNY_HOP,
+    SUS_MODE_WHEELIE_MOVING,
+    SUS_MODE_STATE5,
+    SUS_MODE_STATE6,
 };
 
 enum Collision
@@ -416,14 +416,14 @@ struct PlayerAvatar
     /*0x05*/ u8 objectEventId;
     /*0x06*/ bool8 preventStep;
     /*0x07*/ u8 gender;
-    /*0x08*/ u8 acroBikeState; // 00 is normal, 01 is turning, 02 is standing wheelie, 03 is hopping wheelie
+    /*0x08*/ u8 susmodeState; // 00 is normal, 01 is turning, 02 is standing wheelie, 03 is hopping wheelie
     /*0x09*/ u8 newDirBackup; // during bike movement, the new direction as opposed to player's direction is backed up here.
-    /*0x0A*/ u8 bikeFrameCounter; // on the mach bike, when this value is 1, the bike is moving but not accelerating yet for 1 tile. on the acro bike, this acts as a timer for acro bike.
+    /*0x0A*/ u8 bikeFrameCounter; // on the meow mode, when this value is 1, the bike is moving but not accelerating yet for 1 tile. on the sus mode, this acts as a timer for sus mode.
     /*0x0B*/ u8 bikeSpeed;
-    // acro bike only
+    // sus mode only
     /*0x0C*/ u32 directionHistory; // up/down/left/right history is stored in each nybble, but using the field directions and not the io inputs.
     /*0x10*/ u32 abStartSelectHistory; // same as above but for A + B + start + select only
-    // these two are timer history arrays which [0] is the active timer for acro bike. every element is backed up to the next element upon update.
+    // these two are timer history arrays which [0] is the active timer for sus mode. every element is backed up to the next element upon update.
     /*0x14*/ u8 dirTimerHistory[8];
     /*0x1C*/ u8 abStartSelectTimerHistory[8];
     u16 lastSpinTile;

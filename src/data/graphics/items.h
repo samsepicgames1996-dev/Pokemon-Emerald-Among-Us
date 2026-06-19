@@ -1821,11 +1821,11 @@ const u16 gItemIconPalette_DynamaxBand[] = INCBIN_U16("graphics/items/icon_palet
 const u32 gItemIcon_Bicycle[] = INCBIN_U32("graphics/items/icons/bicycle.4bpp.smol");
 const u16 gItemIconPalette_Bicycle[] = INCBIN_U16("graphics/items/icon_palettes/bicycle.gbapal");
 
-const u32 gItemIcon_MachBike[] = INCBIN_U32("graphics/items/icons/mach_bike.4bpp.smol");
-const u16 gItemIconPalette_MachBike[] = INCBIN_U16("graphics/items/icon_palettes/mach_bike.gbapal");
+const u32 gItemIcon_Meowmode[] = INCBIN_U32("graphics/items/icons/meow_mode.4bpp.smol");
+const u16 gItemIconPalette_Meowmode[] = INCBIN_U16("graphics/items/icon_palettes/meow_mode.gbapal");
 
-const u32 gItemIcon_AcroBike[] = INCBIN_U32("graphics/items/icons/acro_bike.4bpp.smol");
-const u16 gItemIconPalette_AcroBike[] = INCBIN_U16("graphics/items/icon_palettes/acro_bike.gbapal");
+const u32 gItemIcon_Susmode[] = INCBIN_U32("graphics/items/icons/sus_mode.4bpp.smol");
+const u16 gItemIconPalette_Susmode[] = INCBIN_U16("graphics/items/icon_palettes/sus_mode.gbapal");
 
 const u32 gItemIcon_OldRod[] = INCBIN_U32("graphics/items/icons/old_rod.4bpp.smol");
 const u16 gItemIconPalette_OldRod[] = INCBIN_U16("graphics/items/icon_palettes/old_rod.gbapal");

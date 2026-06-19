@@ -299,11 +299,11 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
 static void ItemUseOnFieldCB_Bike(u8 taskId)
 {
     if (GetItemSecondaryId(gSpecialVar_ItemId) == STANDARD_BIKE)
-        GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE);
-    else if (GetItemSecondaryId(gSpecialVar_ItemId) == MACH_BIKE)
-        GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE);
-    else // ACRO_BIKE
-        GetOnOffBike(PLAYER_AVATAR_FLAG_ACRO_BIKE);
+        GetOnOffBike(PLAYER_AVATAR_FLAG_MEOW_MODE | PLAYER_AVATAR_FLAG_SUS_MODE);
+    else if (GetItemSecondaryId(gSpecialVar_ItemId) == MEOW_MODE)
+        GetOnOffBike(PLAYER_AVATAR_FLAG_MEOW_MODE);
+    else // SUS_MODE
+        GetOnOffBike(PLAYER_AVATAR_FLAG_SUS_MODE);
 
     FollowerNPC_HandleBike();
     ScriptUnfreezeObjectEvents();

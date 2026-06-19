@@ -7,53 +7,53 @@
         {
           "type": "land_mons",
           "encounter_rates": [
-            20,
-            20,
             10,
             10,
-            10,
-            10,
-            5,
-            5,
-            4,
-            4,
-            1,
-            1
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
           ]
         },
         {
           "type": "water_mons",
           "encounter_rates": [
-            60,
-            30,
-            5,
-            4,
-            1
+            20,
+            20,
+            20,
+            20,
+            20
           ]
         },
         {
           "type": "rock_smash_mons",
           "encounter_rates": [
-            60,
-            30,
-            5,
-            4,
-            1
+            20,
+            20,
+            20,
+            20,
+            20
           ]
         },
         {
           "type": "fishing_mons",
           "encounter_rates": [
-            70,
+            50,
+            50,
+            40,
             30,
-            60,
+            30,
             20,
             20,
-            40,
-            40,
-            15,
-            4,
-            1
+            20,
+            20,
+            20
           ],
           "groups": {
             "old_rod": [
@@ -85,32 +85,17 @@
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_WURMPLE"
+                "species": "SPECIES_KUBFU"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_KUBFU"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
                 "species": "SPECIES_WURMPLE"
-              },
-              {
-                "min_level": 3,
-                "max_level": 3,
-                "species": "SPECIES_WURMPLE"
-              },
-              {
-                "min_level": 3,
-                "max_level": 3,
-                "species": "SPECIES_POOCHYENA"
-              },
-              {
-                "min_level": 3,
-                "max_level": 3,
-                "species": "SPECIES_POOCHYENA"
               },
               {
                 "min_level": 3,
@@ -120,17 +105,32 @@
               {
                 "min_level": 3,
                 "max_level": 3,
+                "species": "SPECIES_KUBFU"
+              },
+              {
+                "min_level": 3,
+                "max_level": 3,
+                "species": "SPECIES_POOCHYENA"
+              },
+              {
+                "min_level": 3,
+                "max_level": 3,
+                "species": "SPECIES_WURMPLE"
+              },
+              {
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_POOCHYENA"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_ZIGZAGOON"
+                "species": "SPECIES_KUBFU"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_ZIGZAGOON"
+                "species": "SPECIES_KUBFU"
               },
               {
                 "min_level": 3,
@@ -154,7 +154,7 @@
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_RIOLU"
               },
               {
                 "min_level": 3,
@@ -219,7 +219,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_DEWPIDER"
               },
               {
                 "min_level": 10,
@@ -247,8 +247,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -257,8 +257,8 @@
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -274,7 +274,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_CORPHISH"
+                "species": "SPECIES_WISHIWASHI"
               },
               {
                 "min_level": 30,
@@ -308,7 +308,7 @@
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_LARVITAR"
               },
               {
                 "min_level": 3,
@@ -378,7 +378,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_CRAMORANT"
               },
               {
                 "min_level": 15,
@@ -401,8 +401,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -411,8 +411,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -433,7 +433,7 @@
               {
                 "min_level": 30,
                 "max_level": 35,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_TOTODILE"
               },
               {
                 "min_level": 25,
@@ -462,7 +462,7 @@
               {
                 "min_level": 4,
                 "max_level": 4,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_LARVESTA"
               },
               {
                 "min_level": 4,
@@ -527,7 +527,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -555,53 +555,53 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
                 "min_level": 25,
                 "max_level": 30,
+                "species": "SPECIES_CLAWITZER"
+              },
+              {
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 30,
-                "max_level": 35,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 20,
-                "max_level": 25,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_MAGIKARP"
-              },
-              {
-                "min_level": 40,
-                "max_level": 45,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               }
             ]
@@ -621,7 +621,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -644,8 +644,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -654,8 +654,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -671,7 +671,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_CORSOLA"
               },
               {
                 "min_level": 30,
@@ -710,7 +710,7 @@
               {
                 "min_level": 12,
                 "max_level": 12,
-                "species": "SPECIES_ELECTRIKE"
+                "species": "SPECIES_METANG"
               },
               {
                 "min_level": 12,
@@ -775,7 +775,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -798,8 +798,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -808,8 +808,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -825,7 +825,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 30,
@@ -859,7 +859,7 @@
               {
                 "min_level": 20,
                 "max_level": 20,
-                "species": "SPECIES_SANDSHREW"
+                "species": "SPECIES_GABITE"
               },
               {
                 "min_level": 20,
@@ -924,7 +924,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 10,
@@ -974,7 +974,7 @@
               {
                 "min_level": 15,
                 "max_level": 20,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GOLEM"
               }
             ]
           },
@@ -982,18 +982,18 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1029,7 +1029,7 @@
               {
                 "min_level": 40,
                 "max_level": 45,
-                "species": "SPECIES_BARBOACH"
+                "species": "SPECIES_WHISCASH"
               }
             ]
           }
@@ -1043,32 +1043,32 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_NUMEL"
+                "species": "SPECIES_CHARMANDER"
               },
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_NUMEL"
+                "species": "SPECIES_SQUIRTLE"
               },
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_BULBASAUR"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_NUMEL"
+                "species": "SPECIES_CHIMCHAR"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_NUMEL"
+                "species": "SPECIES_PIPLUP"
               },
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_ROWLET"
               },
               {
                 "min_level": 16,
@@ -1112,7 +1112,7 @@
               {
                 "min_level": 15,
                 "max_level": 15,
-                "species": "SPECIES_SPINDA"
+                "species": "SPECIES_CYNDAQUIL"
               },
               {
                 "min_level": 15,
@@ -1181,12 +1181,12 @@
               {
                 "min_level": 16,
                 "max_level": 16,
-                "species": "SPECIES_SWABLU"
+                "species": "SPECIES_RHYHORN"
               },
               {
                 "min_level": 16,
                 "max_level": 16,
-                "species": "SPECIES_LOTAD"
+                "species": "SPECIES_RHYPERIOR"
               },
               {
                 "min_level": 17,
@@ -1246,7 +1246,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 10,
@@ -1296,7 +1296,7 @@
               {
                 "min_level": 15,
                 "max_level": 20,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_GOLEM"
               }
             ]
           },
@@ -1304,18 +1304,18 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1336,7 +1336,7 @@
               {
                 "min_level": 30,
                 "max_level": 35,
-                "species": "SPECIES_BARBOACH"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 20,
@@ -1365,7 +1365,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_DURALUDON"
               },
               {
                 "min_level": 6,
@@ -1375,7 +1375,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NINCADA"
+                "species": "SPECIES_DODRIO"
               },
               {
                 "min_level": 7,
@@ -1434,7 +1434,7 @@
               {
                 "min_level": 13,
                 "max_level": 13,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_TALONFLAME"
               },
               {
                 "min_level": 13,
@@ -1504,7 +1504,7 @@
               {
                 "min_level": 10,
                 "max_level": 20,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 30,
@@ -1527,18 +1527,18 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1588,7 +1588,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_ZIGZAGOON"
+                "species": "SPECIES_DURALUDON"
               },
               {
                 "min_level": 24,
@@ -1658,7 +1658,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -1681,8 +1681,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1691,8 +1691,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1747,7 +1747,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -1770,8 +1770,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -1780,8 +1780,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -2833,7 +2833,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -2856,8 +2856,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -2866,8 +2866,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -2883,7 +2883,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WISHIWASHI_SOLO"
               },
               {
                 "min_level": 30,
@@ -2922,7 +2922,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -2945,8 +2945,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -2955,8 +2955,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -2972,7 +2972,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 30,
@@ -3011,7 +3011,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -3034,8 +3034,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3044,8 +3044,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3061,7 +3061,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 30,
@@ -3100,7 +3100,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -3123,8 +3123,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3133,8 +3133,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3150,7 +3150,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 30,
@@ -3184,7 +3184,7 @@
               {
                 "min_level": 23,
                 "max_level": 23,
-                "species": "SPECIES_SWABLU"
+                "species": "SPECIES_GIGALITH"
               },
               {
                 "min_level": 23,
@@ -3254,7 +3254,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -3277,8 +3277,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3287,8 +3287,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3304,7 +3304,7 @@
               {
                 "min_level": 25,
                 "max_level": 30,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 30,
@@ -3407,7 +3407,7 @@
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_ZIGZAGOON"
+                "species": "SPECIES_EXEGGUTOR_ALOLA"
               },
               {
                 "min_level": 25,
@@ -3477,7 +3477,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -3500,8 +3500,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3510,8 +3510,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3561,12 +3561,12 @@
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_SCYTHER"
               },
               {
                 "min_level": 25,
                 "max_level": 25,
-                "species": "SPECIES_MIGHTYENA"
+                "species": "SPECIES_SCIZOR"
               },
               {
                 "min_level": 27,
@@ -3626,7 +3626,7 @@
               {
                 "min_level": 20,
                 "max_level": 30,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 10,
@@ -3654,8 +3654,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3664,8 +3664,8 @@
                 "species": "SPECIES_GOLDEEN"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3715,7 +3715,7 @@
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_MIMIKYU"
               },
               {
                 "min_level": 26,
@@ -3785,7 +3785,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -3808,8 +3808,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3818,8 +3818,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3874,7 +3874,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FRILLISH"
               },
               {
                 "min_level": 15,
@@ -3897,8 +3897,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3907,8 +3907,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -3929,7 +3929,7 @@
               {
                 "min_level": 30,
                 "max_level": 35,
-                "species": "SPECIES_WAILMER"
+                "species": "SPECIES_WAILORD"
               },
               {
                 "min_level": 25,
@@ -3958,7 +3958,7 @@
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 26,
@@ -4028,7 +4028,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -4051,8 +4051,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4061,8 +4061,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4669,7 +4669,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -4692,8 +4692,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4702,8 +4702,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4758,7 +4758,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -4781,8 +4781,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4791,8 +4791,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4847,7 +4847,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -4870,8 +4870,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4880,8 +4880,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4936,7 +4936,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -4959,8 +4959,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -4969,8 +4969,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5025,7 +5025,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5048,8 +5048,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5058,8 +5058,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5179,7 +5179,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5202,8 +5202,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5212,8 +5212,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5268,7 +5268,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5291,8 +5291,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5301,8 +5301,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5357,7 +5357,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5380,8 +5380,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5390,8 +5390,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5446,7 +5446,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5469,8 +5469,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5479,8 +5479,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5535,7 +5535,7 @@
               {
                 "min_level": 10,
                 "max_level": 30,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_FINIZEN"
               },
               {
                 "min_level": 15,
@@ -5558,8 +5558,8 @@
             "encounter_rate": 30,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 10,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
@@ -5568,8 +5568,8 @@
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 10,
-                "max_level": 30,
+                "min_level": 100,
+                "max_level": 100,
                 "species": "SPECIES_MAGIKARP"
               },
               {
